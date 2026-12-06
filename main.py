@@ -3,53 +3,47 @@ import time
 
 drone = Drone()
 
+CONST_POWER = 50
+CONST_DURATION = 0.05
+SLEEP_DURATION = 0.1
+
 async def handle_takeoff():
-    pass
     drone.takeoff()
 
 async def handle_landing():
-    pass
     drone.land()
 
 async def handle_move_forward():
-    pass
-    drone.go_distance("forward", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="forward", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_move_backward():
-    pass
-    drone.go_distance("backward", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="backward", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_move_left():
-    pass
-    drone.go_distance("left", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="left", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_move_right():
-    pass
-    drone.go_distance("right", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="right", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_move_up():
-    pass
-    drone.go_distance("up", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="up", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_move_down():
-    pass
-    drone.go_distance("down", 10, "cm")
-    time.sleep(0.5)
+    drone.go(direction="down", power=CONST_POWER, duration=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_turn_left():
-    pass
-    drone.turn(power=50, seconds=1)
-    time.sleep(0.5)
+    drone.turn(power=CONST_POWER, seconds=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 async def handle_turn_right():
-    pass
-    drone.turn(power=-50, seconds=1)
-    time.sleep(0.5)
+    drone.turn(power=-CONST_POWER, seconds=CONST_DURATION)
+    time.sleep(SLEEP_DURATION)
 
 def main():
     __cd.on_key("Space", handle_takeoff)
